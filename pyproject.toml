@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playtest-swarm"
+version = "0.1.0"
+description = "Multi-Persona AI Game Playtester & Softlock/Friction Auditor"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6"]
+license = {text = "MIT"}
+readme = "README.md"
+
+[project.optional-dependencies]
+browser = ["playwright>=1.45"]
+
+[project.scripts]
+playtest-swarm = "playtest_swarm.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+playtest_swarm = ["studio/*", "report/*.html", "report/*.css", "report/*.js"]

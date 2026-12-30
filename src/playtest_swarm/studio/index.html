@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playtest Swarm Studio</title><link rel="stylesheet" href="studio.css">
+<body><main><header>◈ PLAYTEST SWARM <span>LOCAL / 01</span></header>
+<h1>测试工作台 <small>Studio</small></h1>
+<section id="dropzone"><h2>01　游戏 / Game</h2>
+<div class="actions"><button id="demo">🧪 加载迷雾古宅 · Mist Manor</button><input id="file" type="file" accept=".md,.json,.yml,.yaml,.html,.zip"></div>
+<p id="game"></p><small>支持拖拽上传 cutscene story.json / .md、Twine .html、Ink .json、YAML 或 HTML5 游戏 .zip（仅上传可信文件）。 / Drag &amp; drop trusted game files.</small></section>
+<section><h2>02　玩家 / Personas</h2><div id="players"></div>
+<div class="fields"><label>每人局数 / Runs<input id="runs" type="number" min="1" max="10" value="3"></label>
+<label>步数 / Steps<input id="steps" type="number" min="1" max="200" value="40"></label>
+<label>语言 / Language<select id="lang"><option>zh</option><option>en</option></select></label>
+<label>主题 / Theme<select id="theme"><option>command</option><option>editorial</option></select></label></div>
+<details><summary>可选模型 / Optional LLM</summary><p>向模型发送当前观察与近期记忆。 / Shares current observation and memory.</p>
+<div class="fields"><select id="provider"><option>none</option><option>openai</option><option>gemini</option></select>
+<input id="model" placeholder="Model"><input id="base" placeholder="Base URL"><input id="key" type="password" autocomplete="off" placeholder="API key"></div></details></section>
+<button id="run">开始测试 / Run swarm →</button>
+<p role="status" id="status"></p><div hidden id="links"><a target="_blank" href="/report/">查看报告 / Report ↗</a><a href="/api/export-html">HTML ↓</a><a href="/api/export-zip">Pages ZIP ↓</a></div>
+</main><script src="studio.js"></script></body></html>

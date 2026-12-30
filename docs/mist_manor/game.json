@@ -1,0 +1,193 @@
+{
+  "title": "迷雾古宅 / Mist Manor",
+  "start": "foyer",
+  "vars": {
+    "sanity": 3,
+    "inventory": 0,
+    "suspicion": 0,
+    "basement_locked": false,
+    "has_brass_key": false,
+    "has_lantern": false
+  },
+  "rooms": {
+    "foyer": {
+      "prompt": "迷雾古宅 · Mist Manor",
+      "choices": [
+        {
+          "text": "奔向花园 · Garden",
+          "target": "garden",
+          "when": null,
+          "default": true
+        },
+        {
+          "text": "搜查地下室 · Cellar",
+          "target": "cellar",
+          "when": null
+        },
+        {
+          "text": "质问管家 · Confront",
+          "target": "butler_hall",
+          "when": null,
+          "set": {
+            "suspicion": 2
+          }
+        },
+        {
+          "text": "阅读藏书 · Library",
+          "target": "library",
+          "when": null
+        },
+        {
+          "text": "查看保险库 · Vault",
+          "target": "vault_dial",
+          "when": null
+        },
+        {
+          "text": "锁上地下室，前往阁楼 · Lock cellar",
+          "target": "attic_door",
+          "when": null,
+          "set": {
+            "basement_locked": true
+          }
+        }
+      ]
+    },
+    "garden": {
+      "prompt": "雾中有一束光 · A light beyond the fog",
+      "choices": [
+        {
+          "text": "离开 · Escape",
+          "target": "ending_escape",
+          "when": null
+        },
+        {
+          "text": "等待黎明 · Dawn",
+          "target": "ending_true_dawn",
+          "when": "sanity >= 5 and has_lantern == true"
+        }
+      ]
+    },
+    "cellar": {
+      "prompt": "黄铜钥匙在灯下 · A brass key",
+      "choices": [
+        {
+          "text": "拾取钥匙和提灯 · Take both",
+          "target": "attic_door",
+          "when": null,
+          "set": {
+            "has_brass_key": true,
+            "has_lantern": true,
+            "inventory": 2,
+            "sanity": 4
+          }
+        }
+      ]
+    },
+    "attic_door": {
+      "prompt": "门被反锁了 · Bolted",
+      "choices": [
+        {
+          "text": "打开阁楼 · Unlock",
+          "target": "attic",
+          "when": "has_brass_key"
+        },
+        {
+          "text": "返回地下室 · Return",
+          "target": "cellar",
+          "when": "not basement_locked"
+        }
+      ]
+    },
+    "attic": {
+      "prompt": "风吹开了窗 · An open window",
+      "choices": [
+        {
+          "text": "爬下花架 · Climb",
+          "target": "garden",
+          "when": null
+        }
+      ]
+    },
+    "library": {
+      "prompt": "书架后有拉杆 · A hidden lever",
+      "choices": [
+        {
+          "text": "拉动暗杆 · Pull lever",
+          "target": "secret_crypt_v2",
+          "when": null
+        }
+      ]
+    },
+    "butler_hall": {
+      "prompt": "您怀疑我？ · You suspect me?",
+      "choices": [
+        {
+          "text": "追问管家 · Question",
+          "target": "clock_riddle",
+          "when": "suspicion >= 2"
+        },
+        {
+          "text": "道歉 · Apologize",
+          "target": "garden",
+          "when": "suspicion < 2"
+        }
+      ]
+    },
+    "clock_riddle": {
+      "prompt": "午夜又至 · Midnight again",
+      "choices": [
+        {
+          "text": "询问钟声 · Ask",
+          "target": "butler_hall",
+          "when": null
+        }
+      ]
+    },
+    "vault_dial": {
+      "prompt": "…",
+      "choices": [
+        {
+          "text": "符文 Ⅰ",
+          "target": "vault_dial",
+          "when": null,
+          "noisy": true
+        },
+        {
+          "text": "符文 Ⅱ",
+          "target": "vault_dial",
+          "when": null,
+          "noisy": true
+        },
+        {
+          "text": "符文 Ⅲ",
+          "target": "vault_dial",
+          "when": null,
+          "noisy": true
+        },
+        {
+          "text": "检查暗格",
+          "target": "vault_dial",
+          "when": null,
+          "dead_noop": true
+        },
+        {
+          "text": "撬开锁 · Force lock",
+          "target": "ending_silver",
+          "when": null
+        }
+      ]
+    },
+    "ending_escape": {
+      "ending": true,
+      "ending_title": "逃出生天 · Escape"
+    },
+    "ending_silver": {
+      "ending": true,
+      "ending_title": "银色遗产 · Silver"
+    },
+    "ending_true_dawn": {
+      "ending": true,
+      "ending_title": "真正黎明 · True dawn"
+    }
+  }
+}
